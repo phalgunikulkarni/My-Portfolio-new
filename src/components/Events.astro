@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+
+const events = (await getCollection('events')).sort((a, b) => {
+  if (!a.data.date) return 1;
+  if (!b.data.date) return -1;
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
+---
+
+<section class="section waves" id="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="title-wrap"><h2 id="events-title">Events</h2><span class="blade"></span></div>
+      <p class="lede">Hackathons, conferences and programs, with my role in each.</p>
+    </div>
+
+    <ol class="log">
+      {events.map((e) => (
+        <li class={e.data.result ? 'won' : ''}>
+          <time>{e.data.displayDate ?? fmt(e.data.date)}</time>
+          <span class="node" aria-hidden="true"></span>
+          <div class="what">
+            <h3>{e.data.link ? <a href={e.data.link} target="_blank" rel="noopener">{e.data.title}</a> : e.data.title}</h3>
+            <p class="role">{e.data.role}</p>
+            <p>{e.data.description}</p>
+            {e.data.result && <span class="result">{e.data.result}</span>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="log-note">New events are added here as they happen.</p>
+  </div>
+</section>

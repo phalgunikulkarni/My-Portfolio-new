@@ -1,0 +1,15 @@
+{
+  "title": "PitchPair",
+  "subtitle": "AI-powered influencer and brand collaboration platform",
+  "order": 7,
+  "displayDate": "Feb 2024",
+  "groups": ["web", "ai"],
+  "summary": "A six-module web platform that connects influencers with brands, from discovery and campaigns to chat and AI-assisted content planning.",
+  "highlights": [
+    "Designed and implemented six modules: influencer discovery, campaign management, authentication, real-time chat and AI-assisted content planning.",
+    "Built the responsive front end with HTML, CSS and JavaScript.",
+    "Integrated Firebase Authentication, Firebase Realtime Database and Razorpay payments."
+  ],
+  "tech": ["HTML", "CSS", "JavaScript", "Firebase", "Razorpay"],
+  "repo": "https://github.com/phalgunikulkarni/PitchPair"
+}

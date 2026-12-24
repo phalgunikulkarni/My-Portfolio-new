@@ -1,0 +1,18 @@
+{
+  "title": "ChatLens",
+  "subtitle": "Multimodal AI personal memory assistant",
+  "order": 2,
+  "displayDate": "Sep 2026",
+  "groups": ["ai"],
+  "badge": "Top 10, Yukthi Manthan 2.0",
+  "summary": "An AI assistant that lets you search your conversations and photos in plain language, by combining image understanding with vector retrieval over your own data sources.",
+  "highlights": [
+    "Led team planning and end-to-end development across the full software lifecycle.",
+    "Added VLM-based image understanding with BLIP and multimodal retrieval using ChromaDB.",
+    "Implemented key parts of the agent orchestration layer.",
+    "Connected the Telegram API and Google Photos API so one natural-language query searches several personal data sources.",
+    "Reached the Top 10 at Yukthi Manthan 2.0."
+  ],
+  "tech": ["Python", "BLIP", "VLMs", "ChromaDB", "Agent orchestration", "Telegram API", "Google Photos API"],
+  "repo": "https://github.com/phalgunikulkarni/CHATLENS---YUKTI-MANTHAN-2.0-HACKATHON"
+}

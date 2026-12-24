@@ -1,46 +1,46 @@
-# Astro Starter Kit: Basics
+# Phalguni Kulkarni: portfolio (version 1)
 
-```sh
-npm create astro@latest -- --template basics
+Astro site with a Taisho-era night theme. Every project, achievement and event is a small JSON file, so adding something new never touches the design.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # preview at http://localhost:4321
+npm run build      # check that everything builds before you push
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Push to GitHub and Vercel publishes automatically.
 
-## 🚀 Project Structure
+## Add something new (about 2 minutes)
 
-Inside of your Astro project, you'll see the following folders and files:
+Copy an existing file in the right folder, change the text, save, and push.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+| To add | Folder | Copy this file |
+| --- | --- | --- |
+| Achievement or certification | `src/content/achievements/` | `icares-best-paper.json` or `cert-hci.json` |
+| Event | `src/content/events/` | `yukthi-manthan.json` |
+| Project | `src/content/projects/` | `chatlens.json` |
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Rules (the build checks them and stops with a clear message if one is broken):
 
-## 🧞 Commands
+- **Achievements:** `category` must be `award`, `competition`, `leadership` or `certification`. `date` is `YYYY-MM-DD` and sets the order, newest first. `displayDate` is the text shown, such as `"Jan 2027"`. Set `"featured": true` to make one large and put it first.
+- **Events:** `date` is optional. Events with no date appear at the bottom.
+- **Projects:** `order` sets the position (1 is first). `groups` can be `ai`, `web`, `systems` and controls the filter buttons. `repo` and `live` must be full links starting with `https://`.
 
-All commands are run from the root of the project, from a terminal:
+## Change other things
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| What | Where |
+| --- | --- |
+| Name, tagline, bio, skills, links, numbers | `src/data/profile.json` |
+| Resume file | Replace `public/Phalguni_Kulkarni_Resume.pdf`, keep the same name |
+| Your photo instead of the illustration | Save it as `public/images/profile.jpg` (the About card switches to it) |
+| Colors | The `:root` block at the top of `src/styles/global.css` |
+| Character artwork | `src/components/Character.astro` |
+| Link preview image | Replace `public/og-image.jpg` (1200 x 630) |
 
-## 👀 Want to learn more?
+## Notes
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- All artwork and the haori pattern are original. No official art, names or logos are used.
+- The intro slash plays once per visit and is skipped for people who prefer reduced motion.
+- Dates shown as just "2026" need a month. Edit `displayDate` and `date` in those files.

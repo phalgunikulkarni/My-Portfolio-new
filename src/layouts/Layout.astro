@@ -1,23 +1,97 @@
+---
+import '@fontsource/shippori-mincho/latin-500.css';
+import '@fontsource/shippori-mincho/latin-700.css';
+import '@fontsource/shippori-mincho/latin-800.css';
+import '@fontsource/zen-kaku-gothic-new/latin-400.css';
+import '@fontsource/zen-kaku-gothic-new/latin-500.css';
+import '@fontsource/zen-kaku-gothic-new/latin-700.css';
+import '../styles/global.css';
+import profile from '../data/profile.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} | ${profile.role}`,
+  description = `${profile.name}: ${profile.role}, B.E. Information Science student at SJB Institute of Technology. AI and machine learning, full-stack web and systems projects, ICARES Best Paper winner.`,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  url: profile.siteUrl,
+  email: `mailto:${profile.email}`,
+  alumniOf: 'SJB Institute of Technology',
+  sameAs: [profile.github, profile.linkedin],
+  knowsAbout: ['Machine learning', 'Web development', 'Python', 'C++', 'React', 'Agentic AI'],
+};
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c0b14" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+
+    <!-- marks that JavaScript is on, and shows the intro only once per visit -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (!sessionStorage.getItem('intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('play-intro');
+        }
+      } catch (e) {}
+    </script>
+    <style is:inline>
+      .js:not(.play-intro) .intro { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="intro" aria-hidden="true">
+      <div class="cut cut-a"></div>
+      <div class="cut cut-b"></div>
+      <div class="intro-flash"></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line class="intro-line-glow" x1="-4" y1="62" x2="104" y2="38" stroke="#c0152f" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity=".55"></line>
+        <line class="intro-line" x1="-4" y1="62" x2="104" y2="38" stroke="#fff" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"></line>
+      </svg>
+    </div>
+
+    <slot />
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>&copy; 2026 {profile.name}. Built with Astro.</p>
+        <p>Inspired by Taisho-era Japanese aesthetics. Not affiliated with any anime or studio.</p>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

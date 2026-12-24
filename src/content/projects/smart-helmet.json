@@ -1,0 +1,17 @@
+{
+  "title": "Smart Helmet",
+  "subtitle": "Road safety solution on a Raspberry Pi",
+  "order": 3,
+  "displayDate": "Apr 2026",
+  "groups": ["ai", "systems"],
+  "badge": "Top 100, Unisys Innovation Program",
+  "summary": "A helmet-mounted sensor and camera pipeline that detects potholes, sharp curves and school zones, and shows them on a live dashboard with weather-aware alerts.",
+  "highlights": [
+    "Fused accelerometer, gyroscope, GPS and camera data to detect road hazards in real time.",
+    "Built the Python sensor and computer-vision pipeline with OpenCV, scikit-learn, NumPy, Pandas, SciPy and Matplotlib, using peak detection and heuristic curve analysis.",
+    "Built a Raspberry Pi prototype with a monitoring dashboard for hazard visualization, collision-event analysis and weather alerts.",
+    "Selected in the Top 100 of the Unisys Innovation Program."
+  ],
+  "tech": ["Python", "OpenCV", "scikit-learn", "Raspberry Pi", "SciPy", "Pandas"],
+  "repo": "https://github.com/phalgunikulkarni/smart-helmet"
+}

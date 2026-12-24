@@ -1,0 +1,18 @@
+{
+  "title": "Data Wiping System for Secure IT Disposal",
+  "subtitle": "Systems programming and cybersecurity major project",
+  "order": 1,
+  "displayDate": "2026",
+  "groups": ["systems", "ai"],
+  "badge": "Best Paper, ICARES 2026",
+  "summary": "A Windows data sanitization framework that wipes files, folders and whole drives, then verifies the result and keeps an audit log, so retired IT equipment can be disposed of safely.",
+  "highlights": [
+    "Built an integrated framework with 5+ modules for device management, file scanning, secure wipe operations, verification and audit logging.",
+    "Implemented four sanitization methods: Zero Fill, Random, DoD 3-Pass and DoD 7-Pass.",
+    "Wrote 1,500+ lines of C++ using Windows APIs for raw storage access, USB device detection, FAT32 parsing and real-time operation tracking.",
+    "Added an ML verification module (90% accuracy) and biometric access for reliable, verifiable sanitization.",
+    "Won the Best Paper Presentation award at ICARES (International Conference), MSRIT 2026, and presented at National Project Expo 2026."
+  ],
+  "tech": ["C++", "Windows APIs", "FAT32", "Machine learning", "Cybersecurity"],
+  "repo": "https://github.com/phalgunikulkarni/Data-wiping-system"
+}

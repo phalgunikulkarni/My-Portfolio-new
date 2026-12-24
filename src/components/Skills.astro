@@ -1,0 +1,36 @@
+---
+import profile from '../data/profile.json';
+---
+
+<section class="section tint" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="title-wrap"><h2 id="skills-title">Skills</h2><span class="blade"></span></div>
+      <p class="lede">Three areas I work in, from low-level C++ to AI pipelines and web apps.</p>
+    </div>
+
+    <div class="forms">
+      {profile.skills.map((group) => (
+        <div class="form-col">
+          <h3>{group.title}</h3>
+          <ul class="chips">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="skills-foot">
+      <div>
+        <h3>Soft skills</h3>
+        <ul class="chips">
+          {profile.softSkills.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Learning now</h3>
+        <p>Agentic AI: building systems where AI models plan, call tools and work with other agents. ChatLens, my multimodal assistant, was my first project with agent orchestration.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import fs from 'node:fs';
+import Character from './Character.astro';
+import profile from '../data/profile.json';
+
+// Drop a photo at public/images/profile.jpg and it replaces the illustration automatically.
+const hasPhoto = fs.existsSync('public/images/profile.jpg');
+---
+
+<section class="section waves" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <figure class="portrait" style="margin:0">
+      <div class="portrait-frame">
+        {hasPhoto ? <img src="/images/profile.jpg" alt={`Photo of ${profile.name}`} loading="lazy" /> : <Character crop="bust" />}
+      </div>
+      <figcaption class="portrait-note">Original illustration, drawn for this site.</figcaption>
+    </figure>
+
+    <div class="about-copy">
+      <div class="section-head">
+        <div class="title-wrap"><h2 id="about-title">About me</h2><span class="blade"></span></div>
+        <p class="lede">An engineer who likes hard problems and the people who solve them together.</p>
+      </div>
+      {profile.bio.map((p) => <p>{p}</p>)}
+
+      <dl class="facts">
+        {profile.facts.map((f) => (
+          <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+        ))}
+      </dl>
+
+      <div class="stats">
+        {profile.stats.map((s) => (
+          <div class="stat">
+            <b data-count={s.value} data-decimals={s.decimals} data-suffix={s.suffix}>{s.value.toFixed(s.decimals)}{s.suffix}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

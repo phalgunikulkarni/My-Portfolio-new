@@ -1,0 +1,36 @@
+---
+import Character from './Character.astro';
+import profile from '../data/profile.json';
+---
+
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="stars"></div>
+  <div class="moon" id="moon"></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <svg class="ridge" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L120 90 L220 140 L360 60 L470 130 L600 80 L720 150 L860 70 L980 140 L1120 50 L1250 130 L1360 90 L1440 130 L1440 260 L0 260 Z" fill="#12143a" opacity=".75"></path>
+    <path d="M0 190 L140 140 L260 180 L420 110 L560 170 L700 130 L840 190 L1000 120 L1150 180 L1300 130 L1440 175 L1440 260 L0 260 Z" fill="#0d0e2b"></path>
+    <path d="M0 230 L180 200 L340 225 L520 190 L700 228 L900 196 L1100 226 L1280 200 L1440 224 L1440 260 L0 260 Z" fill="#07060d"></path>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="name" aria-label={profile.name}>
+        <span class="line first"><span id="n1">{profile.firstName}</span></span>
+        <span class="line second"><span id="n2">{profile.lastName}</span></span>
+        <span class="cut-line" id="cut-line" aria-hidden="true"><i></i></span>
+      </h1>
+      <p class="hero-role" id="hero-role">{profile.role}</p>
+      <p class="hero-learning" id="hero-learning">{profile.learning}</p>
+      <p class="hero-pitch" id="hero-pitch">{profile.tagline}</p>
+      <div class="actions" id="hero-actions">
+        <a class="btn btn-primary" href="#projects">See projects</a>
+        <a class="btn btn-ghost" href={profile.resume} download>Download resume</a>
+      </div>
+    </div>
+    <div class="hero-figure" id="hero-figure">
+      <Character crop="full" />
+    </div>
+  </div>
+</section>

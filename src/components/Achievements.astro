@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('achievements');
+const byDate = (a, b) => b.data.date.getTime() - a.data.date.getTime();
+const honors = all
+  .filter((a) => a.data.category !== 'certification')
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || byDate(a, b));
+const certs = all.filter((a) => a.data.category === 'certification').sort(byDate);
+
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<section class="section tint" id="achievements" aria-labelledby="ach-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="title-wrap"><h2 id="ach-title">Achievements</h2><span class="blade"></span></div>
+      <p class="lede">Awards, competitions and leadership, newest first.</p>
+    </div>
+
+    <ul class="plaques">
+      {honors.map((a) => (
+        <li class:list={['plaque', a.data.category, { featured: a.data.featured }]}>
+          <span class="when">{a.data.displayDate ?? fmt(a.data.date)}</span>
+          <h3>{a.data.title}</h3>
+          {a.data.issuer && <p class="issuer">{a.data.issuer}</p>}
+          {a.data.description && <p>{a.data.description}</p>}
+          {a.data.link && <p><a href={a.data.link} target="_blank" rel="noopener">View proof</a></p>}
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="certs-title">Certifications</h3>
+    <ul class="certs">
+      {certs.map((c) => (
+        <li>
+          <b>{c.data.link ? <a href={c.data.link} target="_blank" rel="noopener">{c.data.title}</a> : c.data.title}</b>
+          <span>{c.data.issuer}</span>
+          <time>{c.data.displayDate ?? fmt(c.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

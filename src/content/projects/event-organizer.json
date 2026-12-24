@@ -1,0 +1,14 @@
+{
+  "title": "Event Organizer",
+  "subtitle": "Full-stack MERN event management app",
+  "order": 6,
+  "displayDate": "Sep 2024",
+  "groups": ["web"],
+  "summary": "A responsive web app where users create, edit and manage events, with public listings and attendee registration.",
+  "highlights": [
+    "Built a full-stack MERN platform with a dual-architecture framework and a responsive interface.",
+    "Implemented live event creation, event listings and registration to streamline organising."
+  ],
+  "tech": ["MongoDB", "Express.js", "React", "Node.js"],
+  "repo": "https://github.com/phalgunikulkarni/Event-Organizer-webapp"
+}

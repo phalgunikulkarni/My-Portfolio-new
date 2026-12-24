@@ -1,0 +1,17 @@
+{
+  "title": "ORBITRIX",
+  "subtitle": "Vehicle-to-vehicle road safety and navigation platform",
+  "order": 4,
+  "displayDate": "Dec 2025",
+  "groups": ["systems"],
+  "badge": "NASA Code Challenge",
+  "summary": "A cross-platform Flutter app that lets nearby vehicles warn each other about sudden braking, potholes and bad weather, backed by a real-time sensor pipeline.",
+  "highlights": [
+    "Designed and built the Flutter app fusing GPS, BLE, accelerometer and gyroscope data.",
+    "Delivered real-time alerts for vehicle proximity, sudden braking, potholes and weather-aware navigation.",
+    "Engineered a backend pipeline that processes 50+ sensor readings per second so alerts stay responsive.",
+    "Built for the NASA Code Challenge."
+  ],
+  "tech": ["Flutter", "Dart", "BLE", "GPS", "Real-time backend"],
+  "repo": "https://github.com/phalgunikulkarni/ORBITRIX"
+}

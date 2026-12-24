@@ -1,0 +1,14 @@
+{
+  "title": "Digit Recognizer",
+  "subtitle": "Machine learning model with a desktop interface",
+  "order": 5,
+  "displayDate": "Mar 2025",
+  "groups": ["ai"],
+  "summary": "A handwritten digit classifier trained on MNIST and deployed inside a Java desktop app for real-time predictions.",
+  "highlights": [
+    "Trained a TensorFlow and Keras classifier on the MNIST dataset that reaches 92% accuracy.",
+    "Converted the trained model to ONNX and integrated it into a Java Swing GUI for real-time predictions."
+  ],
+  "tech": ["Python", "TensorFlow", "Keras", "ONNX", "Java Swing"],
+  "repo": "https://github.com/phalgunikulkarni/digit-recognizer"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Phalguni Kulkarni",
+  "firstName": "Phalguni",
+  "lastName": "Kulkarni",
+  "role": "Web and AI developer",
+  "tagline": "Information Science student who builds AI, full-stack and systems projects, and enjoys leading the teams that build them.",
+  "learning": "Currently learning agentic AI.",
+  "email": "phalgunikulkarni95@gmail.com",
+  "github": "https://github.com/phalgunikulkarni",
+  "linkedin": "https://www.linkedin.com/in/phalguni-kulkarni-8a46ba2a7/",
+  "resume": "/Phalguni_Kulkarni_Resume.pdf",
+  "siteUrl": "https://phalguni-kulkarni.vercel.app",
+  "bio": [
+    "I am a final-year B.E. student in Information Science and Engineering at SJB Institute of Technology, Bengaluru, with a CGPA of 9.09. I work across AI and machine learning, full-stack web development and systems programming, using Python, C++, Java, JavaScript and React.",
+    "My projects range from a multimodal AI memory assistant and a Raspberry Pi road-safety helmet to a secure data-wiping system that won Best Paper at an international conference. I like turning a hard problem statement into a working, tested product, and I lead team planning when the project needs it.",
+    "Outside the code, I organised an inter-collegiate technical event for 200+ students and compete in hackathons and innovation programs, including the NASA Code Challenge, Unisys Innovation Program and Yukthi Manthan 2.0."
+  ],
+  "facts": [
+    { "label": "Degree", "value": "B.E. Information Science and Engineering" },
+    { "label": "College", "value": "SJB Institute of Technology, Bengaluru" },
+    { "label": "Graduating", "value": "2027" },
+    { "label": "CGPA", "value": "9.09 / 10" }
+  ],
+  "stats": [
+    { "value": 9.09, "decimals": 2, "suffix": "", "label": "CGPA" },
+    { "value": 7, "decimals": 0, "suffix": "", "label": "Projects built" },
+    { "value": 200, "decimals": 0, "suffix": "+", "label": "Students at the event I organised" },
+    { "value": 5, "decimals": 0, "suffix": "", "label": "Competitions and conferences" }
+  ],
+  "skills": [
+    {
+      "title": "Languages and core",
+      "items": ["C++", "Java", "Python", "JavaScript", "Dart", "SQL", "Data Structures and Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"]
+    },
+    {
+      "title": "Web, mobile and tools",
+      "items": ["React", "Node.js", "Express.js", "FastAPI", "Flutter", "HTML5", "CSS", "Firebase", "Qt", "Git", "CMake", "REST APIs", "Telegram API", "Google Photos API"]
+    },
+    {
+      "title": "AI and data",
+      "items": ["TensorFlow", "Keras", "ONNX", "OpenCV", "VLMs", "BLIP", "scikit-learn", "NumPy", "Pandas", "SciPy", "MongoDB", "ChromaDB"]
+    }
+  ],
+  "softSkills": ["Communication", "Problem solving", "Leadership", "Teamwork", "Adaptability"]
+}

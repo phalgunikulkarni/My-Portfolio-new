@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'ai', label: 'AI and ML' },
+  { id: 'web', label: 'Web' },
+  { id: 'systems', label: 'Systems and IoT' },
+];
+---
+
+<section class="section waves" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="title-wrap"><h2 id="projects-title">Projects</h2><span class="blade"></span></div>
+      <p class="lede">Seven projects, from road safety hardware to secure data disposal. Open one for the details.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      {filters.map((f, i) => (
+        <button class="filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+
+    <div class="scrolls" id="scrolls">
+      {projects.map((p, i) => (
+        <details class="scroll" data-groups={p.data.groups.join(' ')} open={i === 0}>
+          <summary>
+            {p.data.displayDate && <span class="s-date">{p.data.displayDate}</span>}
+            <span>
+              <span class="s-title">{p.data.title}</span>
+              <span class="s-sub">{p.data.subtitle}</span>
+            </span>
+            {p.data.badge && <span class="s-badge">{p.data.badge}</span>}
+            <span class="s-sum">{p.data.summary}</span>
+            <span class="s-tech">{p.data.tech.map((t) => <span>{t}</span>)}</span>
+            <span class="s-more"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span>
+          </summary>
+          <div class="s-body">
+            <ul>{p.data.highlights.map((h) => <li>{h}</li>)}</ul>
+            {(p.data.repo || p.data.live) && (
+              <div class="s-links">
+                {p.data.repo && <a href={p.data.repo} target="_blank" rel="noopener">View code on GitHub</a>}
+                {p.data.live && <a href={p.data.live} target="_blank" rel="noopener">Open live demo</a>}
+              </div>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

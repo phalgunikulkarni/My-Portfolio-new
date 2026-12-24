@@ -1,0 +1,21 @@
+---
+import profile from '../data/profile.json';
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2 id="contact-title">Open to software, AI and web roles</h2>
+      <p>Email is the quickest way to reach me. I usually reply within a day or two.</p>
+      <a class="mail" id="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>Send an email</a>
+        <button class="btn btn-ghost" id="copy-mail" type="button" data-email={profile.email}>Copy email address</button>
+        <a class="btn btn-ghost" href={profile.resume} download>Download resume</a>
+        <a class="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href={profile.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>

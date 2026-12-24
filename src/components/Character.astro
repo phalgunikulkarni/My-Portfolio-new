@@ -1,0 +1,116 @@
+---
+/*
+  Original character: a swordswoman on a ridge at night.
+  Details taken from Phalguni's own look: long dark hair, bindi, jhumka earring,
+  and a gold zari border on the haori. The haori pattern (waves with small
+  code brackets) is invented for this portfolio.
+
+  Props:
+    crop = "full" (default, hero) or "bust" (about card)
+  To replace with your own artwork later, swap this file's <svg> or use an <img>.
+*/
+interface Props {
+  crop?: 'full' | 'bust';
+}
+const { crop = 'full' } = Astro.props;
+const viewBox = crop === 'bust' ? '90 70 260 325' : '0 0 440 690';
+const uid = crop === 'bust' ? 'b' : 'f';
+---
+
+<svg
+  class="char"
+  viewBox={viewBox}
+  role="img"
+  aria-label="Illustration of a young swordswoman with long dark hair, standing on a ridge under the moon"
+  preserveAspectRatio={crop === 'bust' ? 'xMidYMax slice' : 'xMidYMax meet'}
+>
+  <defs>
+    <pattern id={`wave-${uid}`} width="30" height="22" patternUnits="userSpaceOnUse">
+      <rect width="30" height="22" fill="#232866"></rect>
+      <path d="M0 16 Q7.5 6 15 16 T30 16" fill="none" stroke="#cfa84e" stroke-opacity=".55" stroke-width="1.2"></path>
+      <path d="M11 3 l-3 3 l3 3 M19 3 l3 3 l-3 3" fill="none" stroke="#efead9" stroke-opacity=".4" stroke-width="1"></path>
+    </pattern>
+    <linearGradient id={`blade-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"></stop>
+      <stop offset="1" stop-color="#9aa3c7"></stop>
+    </linearGradient>
+    <linearGradient id={`arc-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset=".5" stop-color="#ffffff"></stop>
+      <stop offset="1" stop-color="#c0152f"></stop>
+    </linearGradient>
+    <linearGradient id={`rock-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15152e"></stop>
+      <stop offset="1" stop-color="#07060d"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- ridge she stands on -->
+  <path d="M30 690 L92 662 L150 641 L230 633 L312 641 L376 662 L430 690 Z" fill="#07060d"></path>
+  <path d="M92 662 L150 641 L230 633 L312 641 L376 662" fill="none" stroke="#9b82e0" stroke-opacity=".3" stroke-width="1.5"></path>
+
+  <!-- slash light, flashes every few seconds -->
+  <g class="slash-arc" opacity="0">
+    <path d="M30 230 C 90 70, 250 40, 330 120" fill="none" stroke={`url(#arc-${uid})`} stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" style="filter: drop-shadow(0 0 8px #c0152f)"></path>
+  </g>
+
+  <!-- long hair, blown by the wind -->
+  <g class="hair">
+    <path d="M222 122 C262 120 312 142 346 188 C378 230 396 282 384 340 C377 314 365 296 350 291 C356 332 348 370 324 398 C325 364 313 338 296 330 C298 368 286 404 260 426 C264 378 248 336 234 306 L226 192 Z" fill="#08070f"></path>
+    <path d="M236 140 C288 138 332 176 356 228 M244 166 C290 172 330 218 340 274 M250 204 C290 222 316 270 312 330" fill="none" stroke="#2a2f6e" stroke-width="1.6" stroke-linecap="round" opacity=".8"></path>
+  </g>
+
+  <!-- haori back panel, billowing -->
+  <g class="haori-tail">
+    <path d="M232 250 C268 262 306 300 318 366 C324 398 318 430 304 452 C284 444 262 456 240 448 L226 360 Z" fill={`url(#wave-${uid})`}></path>
+    <path d="M304 452 C284 444 262 456 240 448" fill="none" stroke="#cfa84e" stroke-width="3"></path>
+  </g>
+
+  <!-- hakama (wide trousers) -->
+  <path d="M164 408 L240 408 C258 470 282 540 296 626 L248 630 L214 520 L190 630 L132 626 C146 548 158 470 164 408 Z" fill="#0f0f24"></path>
+  <path d="M214 520 L190 630 M214 520 L248 630 M186 440 C176 500 166 560 156 624 M240 440 C246 480 262 540 274 620" fill="none" stroke="#2a2f6e" stroke-width="1.5" opacity=".9"></path>
+  <path d="M128 628 L190 632 L192 642 L124 640 Z M246 632 L300 628 L302 640 L244 642 Z" fill="#06050b"></path>
+
+  <!-- obi (sash) -->
+  <path d="M158 392 L244 386 L246 414 L160 420 Z" fill="#14122b"></path>
+  <path d="M158 392 L244 386" stroke="#cfa84e" stroke-width="2"></path>
+
+  <!-- haori front -->
+  <path d="M166 214 C150 262 134 340 128 426 C158 442 190 436 214 430 C226 360 224 290 238 214 Z" fill={`url(#wave-${uid})`}></path>
+  <path d="M128 426 C158 442 190 436 214 430" fill="none" stroke="#cfa84e" stroke-width="3.2"></path>
+  <path d="M206 214 C204 290 210 370 214 430" fill="none" stroke="#cfa84e" stroke-width="3.2"></path>
+  <path d="M176 210 C186 232 200 236 214 218" fill="none" stroke="#cfa84e" stroke-width="4"></path>
+
+  <!-- neck -->
+  <path d="M190 182 L216 176 L222 216 L184 222 Z" fill="#8e5f48"></path>
+
+  <!-- sword arm: wide sleeve, hand on the hilt -->
+  <path d="M176 218 C150 232 128 262 120 304 C130 316 150 318 164 306 C170 280 184 252 196 232 Z" fill={`url(#wave-${uid})`}></path>
+  <path d="M120 304 C130 316 150 318 164 306" fill="none" stroke="#cfa84e" stroke-width="3"></path>
+  <path d="M128 304 L110 330 C108 338 114 342 122 340 L148 318 Z" fill="#8e5f48"></path>
+
+  <!-- katana, raised -->
+  <path d="M112 326 L36 150 L46 146 L124 322 Z" fill={`url(#blade-${uid})`}></path>
+  <path d="M36 150 L46 146 L44 138 Z" fill="#fff"></path>
+  <path d="M104 316 L136 330 L130 342 L98 328 Z" fill="#cfa84e"></path>
+  <path d="M112 326 L124 322 L140 378 L128 382 Z" fill="#14122b"></path>
+  <path d="M112 326 L124 322 L140 378 L128 382 Z" fill="none" stroke="#c0152f" stroke-width="1.5"></path>
+
+  <!-- head: profile facing the sword, toward the moon-lit left -->
+  <path d="M178 116 C168 122 165 132 164 140 L157 151 L165 155 C164 161 165 165 168 167 C168 173 170 179 176 183 L196 189 C214 177 224 157 220 133 C214 119 196 110 178 116 Z" fill="#a4694f"></path>
+  <path d="M176 183 L196 189 C206 183 214 174 218 164 C206 174 192 180 176 176 Z" fill="#8e5f48" opacity=".8"></path>
+  <!-- eye and brow -->
+  <path d="M171 141 C175 138 180 138 183 141" fill="none" stroke="#1a0f10" stroke-width="1.8" stroke-linecap="round"></path>
+  <path d="M168 134 C173 131 180 131 186 134" fill="none" stroke="#1a0f10" stroke-width="1.6" stroke-linecap="round"></path>
+  <!-- bindi -->
+  <circle cx="170" cy="127" r="2.4" fill="#c0152f"></circle>
+  <!-- lips -->
+  <path d="M166 165 C169 167 172 167 175 165" fill="none" stroke="#6b2230" stroke-width="1.6" stroke-linecap="round"></path>
+  <!-- hair on top and fringe -->
+  <path d="M176 118 C186 98 224 100 230 128 C234 148 228 168 218 184 L208 172 C216 152 212 132 196 124 C188 120 180 122 176 118 Z" fill="#08070f"></path>
+  <path d="M178 118 C170 124 166 130 165 138 C172 130 180 124 190 122 Z" fill="#08070f"></path>
+  <!-- jhumka earring -->
+  <circle cx="204" cy="172" r="2.6" fill="#cfa84e"></circle>
+  <path d="M200 175 L208 175 L206 184 L202 184 Z" fill="#cfa84e"></path>
+  <circle cx="204" cy="187" r="1.8" fill="#efead9"></circle>
+</svg>
